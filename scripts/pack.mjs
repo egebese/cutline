@@ -2,13 +2,26 @@
 import sharp from 'sharp'
 import { copyFile, mkdir, access } from 'node:fs/promises'
 import { join } from 'node:path'
+import { plan } from './generation.mjs'
 const dir = process.argv[2] || 'raw'
 const source = (name) => join(dir, name)
+const target = process.argv[3] ?? 'all'
+if (target !== 'all' && !/^(map|actor):[012]$/.test(target))
+  throw Error('Pack a complete map:N, actor:N or all.')
+// Check the whole selection before touching the player.
+for (const task of plan(target)) for (const file of task.files) await access(source(file))
 const out = 'public/media/'
 await mkdir(out, { recursive: true })
 for (let i = 0; i < 3; i++) {
   const dest = (name) => out + i + '-' + name + '.webp'
-  await copyFile(source('models' + i + '-0.glb'), out + i + '.glb')
+  if (target === 'all' || target === 'actor:' + i) {
+    await copyFile(source('models' + i + '-0.glb'), out + i + '.glb')
+    await sharp(source('cast' + i + '-0.png'))
+      .resize(960)
+      .webp()
+      .toFile(dest('cast'))
+  }
+  if (target !== 'all' && target !== 'map:' + i) continue
   await sharp(source('plates' + i + '-0.jpg'))
     .resize(1920)
     .webp({ quality: 94 })
@@ -17,10 +30,6 @@ for (let i = 0; i < 3; i++) {
     .resize(300)
     .webp()
     .toFile(dest('thumb'))
-  await sharp(source('cast' + i + '-0.png'))
-    .resize(960)
-    .webp()
-    .toFile(dest('cast'))
   await sharp(source('mat' + i + '-0.png'))
     .webp({ lossless: true })
     .toFile(dest('mask'))
@@ -63,6 +72,7 @@ for (const [file, dest] of [
   ['detail0-0.png', '0-portrait'],
   ['detail1-0.png', '1-portrait'],
 ]) {
+  if (target !== 'all' && target !== 'actor:' + dest[0]) continue
   if (
     await access(source(file)).then(
       () => true,

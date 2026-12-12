@@ -8,7 +8,10 @@
     "preview": "vite preview",
     "test": "node scripts/check.mjs",
     "render": "node scripts/render.mjs",
-    "prepare-film": "node scripts/prepare.mjs"
+    "prepare-film": "node scripts/prepare.mjs",
+    "generate": "node scripts/generate.mjs",
+    "pack-media": "node scripts/pack.mjs",
+    "test:generate": "node --test scripts/generate.test.mjs"
   },
   "type": "module",
   "dependencies": {
@@ -18,6 +21,7 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@fal-ai/client": "^1.11.0",
     "playwright": "^1.66.0",
     "sharp": "^0.35.6",
     "vite": "^8.4.2"

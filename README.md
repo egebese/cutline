@@ -1,10 +1,22 @@
 # Cutline / Sunset Run
 
-[**Watch the interactive film**](https://egebese.github.io/cutline/) · [Download the 1080p MP4](https://egebese.github.io/cutline/sunset-run.mp4) · [Explore the shot list](src/story.js)
+[**Watch the interactive film**](https://egebese.github.io/cutline/) · [Download the 1080p MP4](https://egebese.github.io/cutline/sunset-run.mp4) · [Create with fal MCP](https://fal.ai/mcp) · [Explore the shot list](src/story.js)
 
 [![Sunset Run on Palm Boulevard](public/stills/cover.webp)](https://egebese.github.io/cutline/)
 
 A two-minute street film scored to *Lose Ourselves Tonight* you can pause and relight in your browser. Follow two characters and a muscle car from their reference images through the render passes into eighteen live shots. The player runs locally with the files in this repository. It has no generation service, accounts, analytics or API credentials.
+
+## Made with [fal MCP](https://fal.ai/mcp)
+
+The skyline, the two leads and the red muscle car started as prompts. We used **fal MCP** to generate location plates with Nano Banana 3, extract depth, normals and transparent layers, then turn character and car references into textured 3D models with Tripo H3.5.
+
+[**Connect fal MCP**](https://fal.ai/mcp) · [Try the scene prompts](docs/fal-mcp.md#try-these-prompts) · [Browse all 21 requests](scripts/recipe.json)
+
+| Palm Boulevard | Port Azure | Neon Diner |
+| --- | --- | --- |
+| ![Sunset street](public/media/0-thumb.webp) | ![Container port](public/media/1-thumb.webp) | ![Neon forecourt](public/media/2-thumb.webp) |
+
+Ask your assistant to scout a new location with fal MCP, or run the [local generator](docs/fal-mcp.md#reproduce-the-recipe-from-a-terminal) from this checkout. The player works with the supplied artwork and needs no key.
 
 ## Watch and experiment
 
@@ -44,11 +56,25 @@ npm run dev -- --host 127.0.0.1
 
 Open [localhost on port 5173](http://127.0.0.1:5173/). To make a static build, run `npm run build` and `npm run preview`. Vite uses relative paths so the output also works under a project subdirectory. Serve the directory over HTTP so the browser can load modules and GLBs.
 
+## Generate assets locally
+
+After `npm ci`, preview the plan without an API key. For paid requests, copy [.env.example](.env.example) to `.env` and set `FAL_KEY` from the [fal dashboard](https://fal.ai/dashboard/keys).
+
+```sh
+npm run generate -- map:0 --take sunset
+# Adding --run submits billable requests.
+npm run generate -- map:0 --take sunset --run
+# After review, replace just the local Palm Boulevard files.
+npm run pack-media -- raw/fal/sunset map:0
+```
+
+See the [fal MCP and CLI guide](docs/fal-mcp.md) for single-image previews, character and vehicle generation, queue recovery and the full 21-request run. Keep the key in your shell or the ignored `.env` file. Never prefix it with `VITE_`.
+
 ## How it works
 
 ### 1. Prepare the artwork
 
-The original assets were made through fal MCP. The checked-in [environment and model recipe](scripts/recipe.json) records the model IDs, prompts, resolutions, input references and texture settings for 21 requests. A string like `$plates/0/images/0/url` points to an earlier output. These recipes are reference data. The player never submits them.
+The original assets were made through fal MCP. The checked-in [environment and model recipe](scripts/recipe.json) records the model IDs, prompts, resolutions, input references and texture settings for 21 requests. A string like `$plates/0/images/0/url` points to an earlier output. The [local runner](scripts/generation.mjs) resolves these references and saves the results under `raw/fal/`. The player never submits requests.
 
 | Input | Tool | Data used in the film |
 | --- | --- | --- |
