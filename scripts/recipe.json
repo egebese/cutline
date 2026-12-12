@@ -1,0 +1,245 @@
+{
+  "plates": [
+    {
+      "index": 0,
+      "endpoint_id": "google/nano-banana-3",
+      "input": {
+        "prompt": "A cinematic widescreen still from a very high budget next-gen open world crime video game set in a fictional Southern California. Stunning realistic AAA rendered graphics, colorful, strong atmospheric perspective, fine intricate detailed environment, rich filmic contrast, dramatic lighting. No UI, no border, no letterbox, no people or vehicles in the foreground. Street level, camera 1.35 meters off the ground, level 32mm lens. Entire bottom 40 percent is unobstructed textured dark asphalt for compositing a car. Golden sunset down an iconic Los Angeles palm tree lined boulevard. Tall skinny palm trees dramatically silhouetted on BOTH sides up to the top edge, tangled power lines, a vivid red neon vertical MOTEL sign above a 1970s turquoise roadside motel on the right, distant iconic downtown high rise towers at vanishing point just left of center. Sun is a warm luminous disk low on the left spilling orange light and long striped palm shadows across the asphalt. Gorgeous rich peach orange clouds grading into a teal blue sky at top. Double faded yellow lines leading away. Synthwave nostalgia, lived-in, hyper detailed. ",
+        "aspect_ratio": "16:9",
+        "resolution": "2K",
+        "output_format": "jpeg"
+      }
+    },
+    {
+      "index": 1,
+      "endpoint_id": "google/nano-banana-3",
+      "input": {
+        "prompt": "A cinematic widescreen still from a very high budget next-gen open world crime video game set in a fictional Southern California. Stunning realistic AAA rendered graphics, colorful, strong atmospheric perspective, fine intricate detailed environment, rich filmic contrast, dramatic lighting. No UI, no border, no letterbox, no people or vehicles in the foreground. Street level, camera 1.35 meters off the ground, level 32mm lens. Entire bottom 40 percent is unobstructed textured dark asphalt for compositing a car. A sprawling industrial port loading dock with stacks of colorful shipping containers at both sides, massive gantry cranes, open view across water to a long suspension bridge on the left and distant city skyscrapers in luminous blue twilight, violet clouds and red warning lights. Pools of light under tall sodium lamps on wet tarmac. Moody teal and orange colors.",
+        "aspect_ratio": "16:9",
+        "resolution": "2K",
+        "output_format": "jpeg"
+      }
+    },
+    {
+      "index": 2,
+      "endpoint_id": "google/nano-banana-3",
+      "input": {
+        "prompt": "A cinematic widescreen still from a very high budget next-gen open world crime video game set in a fictional Southern California. Stunning realistic AAA rendered graphics, colorful, strong atmospheric perspective, fine intricate detailed environment, rich filmic contrast, dramatic lighting. No UI, no border, no letterbox, no people or vehicles in the foreground. Street level, camera 1.35 meters off the ground, level 32mm lens. Entire bottom 40 percent is unobstructed textured dark asphalt for compositing a car. Low angle view across a deserted desert roadside gas station forecourt. Cinematic deep indigo night sky with stars. Midground an evocative brightly lit, retro American gas station on the left with mint turquoise fluorescent strips on canopy, on the right a colorful neon pink glowing diner sign reading DINER, warm windows and mountains behind. Lush pink and cyan reflections streak across rough tarmac. Cinematic noir.",
+        "aspect_ratio": "16:9",
+        "resolution": "2K",
+        "output_format": "jpeg"
+      }
+    }
+  ],
+  "cast": [
+    {
+      "index": 0,
+      "endpoint_id": "google/nano-banana-3",
+      "input": {
+        "prompt": "Full uncropped view of ONE isolated high detail AAA open world video game 3D asset on plain light grey seamless background. Realistic character art, neutral lighting, no cast shadow, no platform, no text, no logos, fully in frame filling 92 percent of canvas. An athletic 32 year old man, olive skin short dark slicked-back fade hair with trimmed beard and dark sunglasses. Standing facing camera in natural relaxed confident stance with arms hanging loosely slightly separated from sides, feet apart, hands relaxed. Wearing golden yellow and black satin racing bomber jacket with black striped cuffs and small stitched black racing patches, a white undershirt, dark charcoal straight jeans, white leather sneakers. Full body from head to soles.",
+        "aspect_ratio": "3:4",
+        "resolution": "1K",
+        "output_format": "png"
+      }
+    },
+    {
+      "index": 1,
+      "endpoint_id": "google/nano-banana-3",
+      "input": {
+        "prompt": "Full uncropped view of ONE isolated high detail AAA open world video game 3D asset on plain light grey seamless background. Realistic character art, neutral lighting, no cast shadow, no platform, no text, no logos, fully in frame filling 92 percent of canvas. A confident athletic adult woman street racer with dark brown skin and black hair tied in high bun, gold hoop earrings, wearing a fitted cropped red leather racing jacket with white arm stripe, black tank top, black cargo pants, red and white sneakers. Standing facing camera with arms relaxed hanging down slightly separated from sides, feet apart, hands relaxed. Full body from head to soles.",
+        "aspect_ratio": "3:4",
+        "resolution": "1K",
+        "output_format": "png"
+      }
+    },
+    {
+      "index": 2,
+      "endpoint_id": "google/nano-banana-3",
+      "input": {
+        "prompt": "Full uncropped view of ONE isolated high detail AAA open world video game 3D asset on plain light grey seamless background. Realistic character art, neutral lighting, no cast shadow, no platform, no text, no logos, fully in frame filling 92 percent of canvas. A pristine modified iconic late 1960s American fastback muscle car, deep glossy candy cherry red, two black racing stripes running the length of the car, black deep dish polished rims and wide tires, chrome bumpers, dark smoked windows, louvered rear window, thin red taillights. Low aggressive stance. Rear three quarter view showing left side and rear, hood pointing to the right. Entire vehicle, clean wheels.",
+        "aspect_ratio": "4:3",
+        "resolution": "1K",
+        "output_format": "png"
+      }
+    }
+  ],
+  "depth": [
+    {
+      "index": 0,
+      "endpoint_id": "google/nano-banana-3/dense-perception",
+      "input": {
+        "image_url": "$plates/0/images/0/url",
+        "task": "metric_depth",
+        "resolution": "1K"
+      }
+    },
+    {
+      "index": 1,
+      "endpoint_id": "google/nano-banana-3/dense-perception",
+      "input": {
+        "image_url": "$plates/0/images/0/url",
+        "task": "surface_normals",
+        "resolution": "1K"
+      }
+    },
+    {
+      "index": 2,
+      "endpoint_id": "google/nano-banana-3/dense-perception",
+      "input": {
+        "image_url": "$plates/1/images/0/url",
+        "task": "metric_depth",
+        "resolution": "1K"
+      }
+    },
+    {
+      "index": 3,
+      "endpoint_id": "google/nano-banana-3/dense-perception",
+      "input": {
+        "image_url": "$plates/1/images/0/url",
+        "task": "surface_normals",
+        "resolution": "1K"
+      }
+    },
+    {
+      "index": 4,
+      "endpoint_id": "google/nano-banana-3/dense-perception",
+      "input": {
+        "image_url": "$plates/2/images/0/url",
+        "task": "metric_depth",
+        "resolution": "1K"
+      }
+    },
+    {
+      "index": 5,
+      "endpoint_id": "google/nano-banana-3/dense-perception",
+      "input": {
+        "image_url": "$plates/2/images/0/url",
+        "task": "surface_normals",
+        "resolution": "1K"
+      }
+    }
+  ],
+  "layers": [
+    {
+      "index": 0,
+      "endpoint_id": "google/nano-banana-3/layer-decomposition",
+      "input": {
+        "image_url": "$plates/0/images/0/url",
+        "layers": [
+          "Full clean environment with all ground, sky, distant city, inpaint behind foreground objects.",
+          "Motel buildings on right including motel sign",
+          "Tall palm trees and tall wooden power poles"
+        ],
+        "resolution": "1K"
+      }
+    },
+    {
+      "index": 1,
+      "endpoint_id": "google/nano-banana-3/layer-decomposition",
+      "input": {
+        "image_url": "$plates/1/images/0/url",
+        "layers": [
+          "Full clean environment with all ground, sky, distant city, inpaint behind foreground objects.",
+          "All cranes and lamp posts",
+          "Stacks of shipping containers"
+        ],
+        "resolution": "1K"
+      }
+    },
+    {
+      "index": 2,
+      "endpoint_id": "google/nano-banana-3/layer-decomposition",
+      "input": {
+        "image_url": "$plates/2/images/0/url",
+        "layers": [
+          "Full clean environment with all ground, sky, distant city, inpaint behind foreground objects.",
+          "Diner building and sign on right",
+          "Gas station canopy with pumps on left"
+        ],
+        "resolution": "1K"
+      }
+    }
+  ],
+  "mat": [
+    {
+      "index": 0,
+      "endpoint_id": "google/nano-banana-3/edit",
+      "input": {
+        "image_urls": [
+          "$plates/0/images/0/url"
+        ],
+        "resolution": "1K",
+        "output_format": "png",
+        "prompt": "Produce a registered flat color material ID segmentation mask, same exact camera perspective. Use pure RED for all asphalt pavement road and ground, pure BLUE for sky, pure GREEN for luminous lights, neon and windows, solid BLACK for all other objects and buildings. No shading, no gradients, no labels, no legend."
+      }
+    },
+    {
+      "index": 1,
+      "endpoint_id": "google/nano-banana-3/edit",
+      "input": {
+        "image_urls": [
+          "$plates/1/images/0/url"
+        ],
+        "resolution": "1K",
+        "output_format": "png",
+        "prompt": "Produce a registered flat color material ID segmentation mask, same exact camera perspective. Use pure RED for all asphalt pavement road and ground, pure BLUE for sky, pure GREEN for luminous lights, neon and windows, solid BLACK for all other objects and buildings. No shading, no gradients, no labels, no legend."
+      }
+    },
+    {
+      "index": 2,
+      "endpoint_id": "google/nano-banana-3/edit",
+      "input": {
+        "image_urls": [
+          "$plates/2/images/0/url"
+        ],
+        "resolution": "1K",
+        "output_format": "png",
+        "prompt": "Produce a registered flat color material ID segmentation mask, same exact camera perspective. Use pure RED for all asphalt pavement road and ground, pure BLUE for sky, pure GREEN for luminous lights, neon and windows, solid BLACK for all other objects and buildings. No shading, no gradients, no labels, no legend."
+      }
+    }
+  ],
+  "models": [
+    {
+      "index": 0,
+      "endpoint_id": "tripo3d/h3.5/image-to-3d",
+      "input": {
+        "image_url": "$cast/0/images/0/url",
+        "texture": true,
+        "pbr": true,
+        "face_limit": 65000,
+        "orientation": "align_image",
+        "texture_alignment": "original_image",
+        "geometry_quality": "standard",
+        "texture_quality": "standard"
+      }
+    },
+    {
+      "index": 1,
+      "endpoint_id": "tripo3d/h3.5/image-to-3d",
+      "input": {
+        "image_url": "$cast/1/images/0/url",
+        "texture": true,
+        "pbr": true,
+        "face_limit": 65000,
+        "orientation": "align_image",
+        "texture_alignment": "original_image",
+        "geometry_quality": "standard",
+        "texture_quality": "standard"
+      }
+    },
+    {
+      "index": 2,
+      "endpoint_id": "tripo3d/h3.5/image-to-3d",
+      "input": {
+        "image_url": "$cast/2/images/0/url",
+        "texture": true,
+        "pbr": true,
+        "face_limit": 65000,
+        "orientation": "align_image",
+        "texture_alignment": "original_image",
+        "geometry_quality": "standard",
+        "texture_quality": "standard"
+      }
+    }
+  ]
+}

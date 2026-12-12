@@ -1,0 +1,28 @@
+[
+  {
+    "index": 0,
+    "endpoint_id": "google/nano-banana-3/edit",
+    "input": {
+      "image_urls": [
+        "face0.png"
+      ],
+      "prompt": "Restore and retexture the fictional adult game character in this orthographic 3D head render as a very high fidelity lifelike cinematic digital human. It is a registered front-facing albedo reference, preserve exact pixel placement of head, nose, eyes, mouth, hairline, chin, ears and jacket, same expression and identity. Do not zoom, recompose or change the projection or silhouette. Fix blurry texture and warped details. Enhance skin detail with natural fine pores, mild tonal variation, crisp but realistic features. Preserve the exact black sunglasses and opaque dark lenses. Fine subtle reflections of softboxes on the smoke glass, crisp individual beard stubble, clean hairline, subtle textured lips and brows. Neutral soft ambient studio lighting, even exposure. Preserve gray background. No typography or borders.",
+      "resolution": "1K",
+      "output_format": "png",
+      "aspect_ratio": "1:1"
+    }
+  },
+  {
+    "index": 1,
+    "endpoint_id": "google/nano-banana-3/edit",
+    "input": {
+      "image_urls": [
+        "face1.png"
+      ],
+      "prompt": "Restore and retexture the fictional adult game character in this orthographic 3D head render as a very high fidelity lifelike cinematic digital human. It is a registered front-facing albedo reference, preserve exact pixel placement of head, nose, eyes, mouth, hairline, chin, ears and jacket, same expression and identity. Do not zoom, recompose or change the projection or silhouette. Fix blurry texture and warped details. Enhance skin detail with natural fine pores, mild tonal variation, crisp but realistic features. Repair the defective eyes, anatomically accurate symmetric forward looking dark brown irises centred in both eyes, natural whites softly shaded, subtle catch lights, delicate eyelashes. Preserve the warm brown skin tone, eyebrows, small hoops and top knot. Neutral soft ambient studio lighting, even exposure. Preserve gray background. No typography or borders.",
+      "resolution": "1K",
+      "output_format": "png",
+      "aspect_ratio": "1:1"
+    }
+  }
+]

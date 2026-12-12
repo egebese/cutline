@@ -1,0 +1,75 @@
+[
+  {
+    "name": "low-beams",
+    "endpoint_id": "elevenlabs/music/v2.5",
+    "input": {
+      "composition_plan": {
+        "chunks": [
+          {
+            "duration_ms": 6000,
+            "text": "[Intro]\n{deep whispered ad-lib} Low beams... (low)",
+            "positive_styles": [
+              "dark psychedelic Southern trap rap",
+              "144 BPM half-time in F minor",
+              "expensive wide cinematic hip hop mix",
+              "pitch-bent ominous three-note analog synth motif over reverse choral pads",
+              "spacious opening, filtered sub pulse and a single male ad-lib",
+              "original low male American rap vocal, intimate gritty tone, obvious melodic pitch correction with ethereal delayed doubles"
+            ]
+          },
+          {
+            "duration_ms": 5000,
+            "text": "[Pickup]\nTwo keys, one left in the dash\nYou still wanna ride? (ride)",
+            "positive_styles": [
+              "tight low melodic rap, syncopated cadence",
+              "ticking hats build, tape stop and brief silence before next drop"
+            ]
+          },
+          {
+            "duration_ms": 10000,
+            "text": "[Hook]\nLow beams, high speed, sun in the mirror (yeah)\nRed paint, black rain, I see it clearer\nRound that bend, we disappear\nOne more turn, we outta here (gone)",
+            "positive_styles": [
+              "huge hard beat drop on first word",
+              "gliding distorted 808 sub bass and clipped dry punchy kick, snare on three, triple hi-hat flourishes",
+              "swaggering infectious melodic male rap with panned echo ad-libs"
+            ]
+          },
+          {
+            "duration_ms": 10000,
+            "text": "[Verse]\nLeft at the diner, a right at the docks\nTwo blue lights on the face of my watch\nWhole block quiet when the power cut out\nBass in the trunk made the streetlights bounce",
+            "positive_styles": [
+              "rapid rhythmic low-register male rap flow, syncopated internal rhymes",
+              "rolling Southern trap high hats, aggressively bouncy bass slides, offbeat metallic percussion"
+            ]
+          },
+          {
+            "duration_ms": 11000,
+            "text": "[Breakdown]\n{distant pitched-down echoes} Bounce... bounce...\nWater on the floor, still we float (float)",
+            "positive_styles": [
+              "psychedelic beat switch, underwater filtered slow half time, blown out vocal echoes, chopped ghost choir, dramatic bass re-entry"
+            ]
+          },
+          {
+            "duration_ms": 12000,
+            "text": "[Final hook]\nLow beams, high speed, sun in the mirror\nRed paint, black rain, I see it clearer\nOne more turn, we outta here (gone)",
+            "positive_styles": [
+              "return to full 808 trap groove with doubled melodic rap hook",
+              "decisive final hit and 3 seconds of fading spacious synth and ad-lib reverb tail"
+            ]
+          }
+        ]
+      },
+      "output_format": "mp3_48000_320"
+    }
+  },
+  {
+    "name": "afterimage",
+    "endpoint_id": "elevenlabs/music/v2.5",
+    "input": {
+      "prompt": "Instrumental dark psychedelic trap rap beat, 54 second cinematic instrumental for a midnight street racing film called Afterimage. 144 bpm, half time in F minor. Start immediately with an uncanny reversed electric piano loop and a haunting detuned pitched synth arp, dirty tape hiss and analog texture, muffled thunderous sub pulses. At 11 seconds HUGE tight bass drop. Hard syncopated kicks, thick sliding saturated 808s, tight dry rimshot snare on beat three, ultra crisp double and triplet hi-hat rolls. Sparse head nod groove, negative space, hypnotic sinister swagger. At 31 seconds a gritty darker beat switch, tape slowdown, bending synth lead and 808 slides. At 47 seconds main motif returns in a final crescendo resolving with a single bass hit, long reverb tail and clean ending. Rich immersive stereo, polished modern hip-hop record mix, tight mono sub. No vocals.",
+      "force_instrumental": true,
+      "music_length_ms": 54000,
+      "output_format": "mp3_48000_320"
+    }
+  }
+]
