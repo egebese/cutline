@@ -4,16 +4,22 @@
 
 [![Sunset Run on Palm Boulevard](public/stills/cover.webp)](https://egebese.github.io/cutline/)
 
-A 54-second street film you can pause and relight in your browser. Follow two characters and a muscle car from their reference images through the render passes into ten live shots. The player runs locally with the files in this repository. It has no generation service, accounts, analytics or API credentials.
+A two-minute street film scored to *Lose Ourselves Tonight* you can pause and relight in your browser. Follow two characters and a muscle car from their reference images through the render passes into eighteen live shots. The player runs locally with the files in this repository. It has no generation service, accounts, analytics or API credentials.
 
 ## Watch and experiment
 
 | Time | Chapter | What happens |
 | --- | --- | --- |
 | 00:00 | Overture | The finished boulevard, a neon close-up and a launch |
-| 00:03.39 | The assets | Nico, Maya and the Viper GT, each shown as a source image, shaded mesh, textured turntable and close-up |
-| 00:13.45 | Render passes | Plate, depth, normals, material masks, layer assembly, indirect light and weather |
-| 00:23.53 | Final cut | Ten camera setups scored to *Low Beams* |
+| 00:04.79 | The assets | Nico, Maya and the Viper GT, each shown as a source image, shaded mesh, textured turntable and close-up |
+| 00:18.25 | Palm Boulevard | From the sunset street plate to a rain-soaked boulevard |
+| 00:29.46 | Port Azure | Reconstruct the docks and light a storm |
+| 00:38.43 | Neon Diner | Rebuild the forecourt and add planar water |
+| 00:47.40 | Final cut | Eighteen editable shots with lyrics behind the cast and car |
+
+Select **Reconstruction** to bring up a shortcut for each location. Every breakdown steps through the original plate, depth, normals, material IDs, background, midground, foreground, baked indirect light, projected mesh and live composite.
+
+Use **Lyrics** to toggle the words in the live player. The [caption file](public/music/lose-ourselves-tonight.srt) also works in external players. The MP4 contains the animated text.
 
 Select **Scene controls** to pause a shot. From the breakdown this takes you to the first live shot. Change the shot in the menu, then try these combinations.
 
@@ -21,7 +27,7 @@ Select **Scene controls** to pause a shot. From the breakdown this takes you to 
 - **Camera** controls motion, framing and the lens. Click the picture to focus. The depth view marks the focus region in green. Set focus to zero to track the nearest subject automatically.
 - **Color** adjusts exposure, contrast, saturation, warmth, shadow and highlight response, clarity and grain.
 - **Cast** includes paired poses and independent transforms. Scroll to Viper GT for travel, burnout, exhaust, headlights and tail lights. Zero travel keeps the engine running. The exhaust slider controls the two pipes independently of tyre smoke.
-- Use the waveform to scrub. Space plays or pauses when the player has focus. Left and right step through the breakdown chapters and the ten shots. **Reset shot** restores one shot. Reloading restores the entire film.
+- Use the waveform to scrub. Space plays or pauses when the player has focus. Left and right step through the breakdown chapters and the eighteen shots. **Reset shot** restores one shot. Reloading restores the entire film.
 
 The opening and breakdown use the original settings. Your changes affect the live final cut for this session. The MP4 download always contains the published edit. Browsers without WebGL 2 get that video with chapter controls.
 
@@ -51,15 +57,17 @@ The original assets were made through fal MCP. The checked-in [environment and m
 | Nico, Maya, Viper GT | Nano Banana 3 then Tripo H3.5 image-to-3D | Three reference images and three textured GLBs |
 | Head views | Nano Banana 3 edit | Two aligned portrait textures, with the [portrait prompts](scripts/portraits.json) |
 | Road surface | ImageGen and GLSL | Asphalt texture, wear, tracks and wet highlights |
-| Low Beams | Eleven Music v2.5 | A 54-second rap master. The [music recipe](scripts/music.json) also includes the unused instrumental, Afterimage. |
+| Lose Ourselves Tonight | Supplied stereo recording | The vocal master drives playback. The [older music recipe](scripts/music.json) covers the previous score. |
 
 Use [public/media](public/media) directly to skip all generation. The location IDs are 0 for the boulevard, 1 for the port and 2 for the diner. Actor IDs use a separate numbering system, 0 for Nico, 1 for Maya and 2 for the car.
 
 ### 2. Build a shot
 
-[story.js](src/story.js) defines the cast and camera for each shot. [score.js](src/score.js) assigns its in and out points. [reel.js](src/reel.js) drives the same render function for live playback and offline capture. The HTML audio clock determines the frame, so a slow GPU can skip frames without stretching the song. The chapter cuts and punch-ins follow measured transients in the master, approximately 420 ms apart in its main groove. Replacing the track requires retiming the cues.
+[story.js](src/story.js) defines the cast and camera for each shot. [score.js](src/score.js) assigns its in and out points. [reel.js](src/reel.js) drives the same render function for live playback and offline capture. The HTML audio clock determines the frame, so a slow GPU can skip frames without stretching the song. The chapter cuts and punch-ins follow measured transients in the master, approximately 561 ms apart at 107 BPM. Replacing the track requires retiming the cues.
 
-[studio.js](src/studio.js) clones the rigged meshes, lights them against a studio backdrop and animates the turntables. The process chapter displays the actual maps, composites the diner layers and switches to the running renderer for reflections and weather.
+[studio.js](src/studio.js) clones the rigged meshes, lights them against a studio backdrop and animates the turntables. The reconstruction chapter displays the maps for all three locations. Each wireframe uses the same vertex projection and lens as the live world. Lightmaps, material masks and layer images come from the corresponding location.
+
+[vocals.js](src/vocals.js) records 48 timed lines and their internal accents. [lyrics.js](src/lyrics.js) draws moving type to a transparent surface. A second camera pass isolates the skinned characters and vehicle geometry on layer 3, excluding shadows, smoke and light cards. The pass removes the silhouettes from the text before it is composited. The mask follows camera movements, poses, vehicle travel and zoom. Depth preview hides lyrics to keep focus measurements readable.
 
 ### 3. Render the world
 
@@ -101,9 +109,9 @@ npm run render
 npm run prepare-film
 ```
 
-The preview writes 20 stills under `test-results/`. The full run captures 1,296 frames at 1920 × 1080 and 24 fps, mixes the score and procedural audio, and writes `deliverables/Sunset-Run.mp4`. The preparation script builds the smaller [web copy](public/sunset-run.mp4), extracts chapter stills and recomputes the waveform. Rebuild the site after changing these files.
+The preview writes 72 stills under `test-results/`. The full run captures 2,874 frames at 1920 × 1080 and 24 fps, mixes the score and procedural audio, and writes `deliverables/Sunset-Run-Lyrics.mp4`. The preparation script builds the smaller [web copy](public/sunset-run.mp4), extracts chapter stills and recomputes the waveform. Rebuild the site after changing these files.
 
-With the dev server on port 5173, run `npm test` for the player, controls, idle exhaust, mobile layout and MP4 fallback. Run `node scripts/weather-check.mjs` to inspect all ten shots and test depth falloff and vertical edges. To test the deployed player run `URL=https://egebese.github.io/cutline/ npm test`.
+With the dev server on port 5173, run `npm test` for the player, controls, idle exhaust, mobile layout and MP4 fallback. Run `node scripts/weather-check.mjs` to inspect the ten original setups and test depth falloff and vertical edges. To test the deployed player run `URL=https://egebese.github.io/cutline/ npm test`.
 
 ### 6. Publish on GitHub Pages
 
@@ -113,4 +121,4 @@ The source lives on `main`. The published `gh-pages` branch contains the content
 
 - [Başak Özsoy’s video-edit-shaders](https://github.com/basakozsoy/video-edit-shaders/tree/d6f8b4ba4cae18e5e59dc232523f9d307eedd68c) supplied the starting point for the water shader. [NB3 Weather Machine](https://basakozsoy.github.io/nb3-weather-machine/?scene=street) inspired the layered weather controls.
 - [gokayfem’s shader-skills](https://github.com/gokayfem/shader-skills/tree/b57fd269565ac76c9a53acea7cf9fced1c74ba43) supplied the vignette and film grain functions.
-- The original player code and documentation use the [MIT license](LICENSE). Third-party code, icons and fonts retain their [respective notices](public/licenses). The generated artwork, music and video are included for the working example. Review the relevant provider terms before reusing those media independently.
+- The original player code and documentation use the [MIT license](LICENSE). Third-party code, icons and fonts retain their [respective notices](public/licenses). The artwork, supplied recording, lyrics and video are included for the working example and are outside the code license. Review the relevant provider terms before reusing those media independently.

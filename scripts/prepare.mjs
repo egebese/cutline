@@ -2,15 +2,15 @@
 import { execFileSync as run } from 'node:child_process'
 import { writeFileSync, mkdirSync } from 'node:fs'
 import sharp from 'sharp'
-const master = 'deliverables/Sunset-Run.mp4'
-const ff = (...args) => run('ffmpeg', ['-loglevel', 'error', '-y', ...args], { maxBuffer: 8e6 })
+const master = 'deliverables/Sunset-Run-Lyrics.mp4'
+const ff = (...args) => run('ffmpeg', ['-loglevel', 'error', '-y', ...args], { maxBuffer: 15e6 })
 mkdirSync('public/stills', { recursive: true })
 for (const [name, t] of [
   ['cover', 0],
   [0, 0],
-  [4, 5.4],
-  [10, 14.42],
-  [14, 39.5],
+  [4, 7.6],
+  [10, 19.6],
+  [14, 53.75],
 ]) {
   const bytes = ff(
     '-ss',
@@ -30,7 +30,17 @@ for (const [name, t] of [
     .webp({ quality: 88 })
     .toFile('public/stills/' + name + '.webp')
 }
-const pcm = ff('-i', 'public/music/low-beams.mp3', '-ar', '12000', '-ac', '1', '-f', 'f32le', '-')
+const pcm = ff(
+  '-i',
+  'public/music/lose-ourselves-tonight.m4a',
+  '-ar',
+  '12000',
+  '-ac',
+  '1',
+  '-f',
+  'f32le',
+  '-',
+)
 const samples = new Float32Array(pcm.buffer, pcm.byteOffset, pcm.byteLength / 4)
 const wave = Array.from({ length: 240 }, (_, i) => {
   const seg = samples.subarray((i * samples.length) / 240, ((i + 1) * samples.length) / 240)
@@ -48,6 +58,10 @@ if (!process.argv.includes('--stills'))
     'fast',
     '-crf',
     '21',
+    '-maxrate',
+    '5600k',
+    '-bufsize',
+    '9000k',
     '-pix_fmt',
     'yuv420p',
     '-movflags',

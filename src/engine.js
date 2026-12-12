@@ -54,11 +54,26 @@ async function loadSet(i, shared) {
   root.frustumCulled = false
   root.renderOrder = -7
   root.add(streetFurniture(i, shared.asphalt.value))
+  // Same projection as the plate. Coarser lines make the planes legible in the breakdown.
+  const grid = new T.Mesh(
+    new T.PlaneGeometry(2, 2, 40, 22),
+    new T.ShaderMaterial({
+      vertexShader,
+      uniforms: { ...root.material.uniforms, visibility: { value: 0 } },
+      fragmentShader: 'uniform float visibility;void main(){gl_FragColor=vec4(.55,1.,.18,visibility);}',
+      transparent: true,
+      wireframe: true,
+      depthWrite: false,
+      depthTest: false,
+    }),
+  )
+  grid.frustumCulled = false
+  root.add(grid)
   const environment = photo.clone()
   environment.colorSpace = T.SRGBColorSpace
   environment.mapping = T.EquirectangularReflectionMapping
   environment.needsUpdate = true
-  return { root, environment, giField }
+  return { root, environment, giField, grid }
 }
 
 function shadowTexture() {
@@ -153,7 +168,7 @@ async function loadActor(i, shade, shared) {
 
 export async function createEngine(canvas) {
   const ctx = canvas.getContext('2d', { alpha: false })
-  const renderer = new T.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' })
+  const renderer = new T.WebGLRenderer({ alpha: true, antialias: false, powerPreference: 'high-performance' })
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera((2 * Math.atan(0.43) * 180) / Math.PI, 16 / 9, 0.1, 100)
   const asphalt = await textures.loadAsync('./media/aggregate.webp')
@@ -310,6 +325,31 @@ export async function createEngine(canvas) {
     Promise.all([0, 1, 2].map((i) => loadSet(i, shared))),
     Promise.all([0, 1, 2].map((i) => loadActor(i, shade, shared))),
   ])
+  // Layer 3 contains only the opaque silhouettes, without the contact planes,
+  // spray or additive light cards. Reuse the posed skeletons and current lens.
+  for (const { root } of actors)
+    root.children[0].traverse((m) => {
+      if (m.isMesh) m.layers.enable(3)
+    })
+  const matte = new T.MeshBasicMaterial({ color: 0xffffff, side: T.DoubleSide })
+  function erase(c, zoom = 1, studioView = false) {
+    const [world, lens] = studioView ? studio.view : [scene, camera]
+    const bg = world.background,
+      old = world.overrideMaterial,
+      layers = lens.layers.mask
+    world.background = null
+    world.overrideMaterial = matte
+    lens.layers.set(3)
+    renderer.setRenderTarget(null)
+    renderer.render(world, lens)
+    c.save()
+    c.globalCompositeOperation = 'destination-out'
+    c.drawImage(renderer.domElement, 640 * (1 - zoom), 360 * (1 - zoom), 1280 * zoom, 720 * zoom)
+    c.restore()
+    world.background = bg
+    world.overrideMaterial = old
+    lens.layers.mask = layers
+  }
   const updateFX = carFX(actors[2].root, fx.turbulence.value)
   const spray = tyreSpray()
   actors[2].root.add(spray)
@@ -400,7 +440,11 @@ export async function createEngine(canvas) {
     for (const [k, v] of Object.entries(params)) fx[k].value = v
     fx.grade.value.set((s.contrast - 50) / 50, (s.saturation - 50) / 50, (s.warmth - 50) / 50, s.air / 100)
     fx.detail.value.set((s.shadows - 50) / 50, (s.highlights - 50) / 50, s.clarity / 100)
-    sets.forEach((set, n) => (set.root.visible = n === i))
+    sets.forEach((set, n) => {
+      set.root.visible = n === i
+      set.grid.visible = !!s.grid
+      set.grid.material.uniforms.visibility.value = s.grid || 0
+    })
     scene.environment = sets[i].environment
     shared.giField.value = sets[i].giField
     const hazeColors = [
@@ -510,10 +554,6 @@ export async function createEngine(canvas) {
     renderer.render(screen, flat)
     ctx.drawImage(renderer.domElement, 0, 0)
   }
-  return {
-    size,
-    render,
-    measure,
-    studio: makeStudio(renderer, actors, sets[0].environment, ctx, shade, fx.turbulence.value),
-  }
+  const studio = makeStudio(renderer, actors, sets[0].environment, ctx, shade, fx.turbulence.value)
+  return { size, render, measure, studio, erase }
 }

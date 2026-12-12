@@ -47,9 +47,9 @@ export function defaultActor(i) {
   return [cast(-1, 4, 30), cast(1, 4, -30), cast(0, 7, 40)][i]
 }
 export function initialProject() {
-  return {
+  const film = {
     name: 'Sunset Run',
-    track: 'low-beams',
+    track: 'lose-ourselves-tonight',
     shots: [
       scene('Sunset', 0, 6, 0, 0, [cast(-0.89, 2.55, 144), cast(-0.1, 2.8, 155), cast(1.03, 6.45, 213)], {
         pose: 1,
@@ -118,4 +118,58 @@ export function initialProject() {
       scene('The drive', 0, 7, 0, 1, [null, null, cast(0, 6.5, 180, 13)], { zoom: 123 }),
     ],
   }
+
+  // Reframe for the oversized type. Each reprise remains independently editable.
+  const shots = film.shots
+  for (const s of shots) if (s.pose) s.tilt -= 8
+  function reprise(original, name, options, car = {}) {
+    const s = structuredClone(shots[original])
+    Object.assign(s, { name }, options)
+    Object.assign(s.cast[2], car)
+    shots.push(s)
+  }
+  reprise(3, 'High tide', { weather: 1, night: 51, move: 2, amount: 82, pairAngle: 174, zoom: 116, tilt: -6 })
+  reprise(
+    0,
+    'Last light',
+    {
+      weather: 0,
+      pose: 3,
+      pairAngle: -12,
+      pairD: 2.98,
+      pairX: 0.42,
+      move: 4,
+      speed: 34,
+      zoom: 134,
+      tilt: -13,
+    },
+    { x: -1.7, a: 141 },
+  )
+  reprise(
+    4,
+    'Headlights',
+    { place: 2, weather: 1, zoom: 121, move: 1, amount: 82 },
+    { a: 11, x: -0.49, d: 9.3, drive: -2.8 },
+  )
+  reprise(
+    2,
+    'Burnout',
+    { place: 2, weather: 0, move: 0, night: 20, zoom: 141 },
+    { a: 173, x: -0.33, drive: 9 },
+  )
+  reprise(
+    7,
+    'After midnight',
+    { weather: 5, night: 23, pairX: 0.32, move: 2, zoom: 139, tilt: -13 },
+    { a: 140, x: -2.12 },
+  )
+  reprise(
+    6,
+    'First light',
+    { weather: 0, night: 5, pairX: 0.07, move: 1, zoom: 125, tilt: -10 },
+    { a: 165, x: 1.79 },
+  )
+  reprise(9, 'Westbound', { weather: 0, night: 9, move: 0, zoom: 122 }, { a: 182, d: 6.1, drive: 15 })
+  reprise(0, 'Sunset Run', { move: 5, zoom: 121, tilt: -9 })
+  return film
 }

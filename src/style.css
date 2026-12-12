@@ -74,12 +74,12 @@ button:disabled {
   outline-offset: 3px;
 }
 #app {
-  width: min(100%, max(880px, calc((100svh - 262px) * 16 / 9)), 1500px);
+  width: min(100%, max(880px, calc((100svh - 318px) * 16 / 9)), 1500px);
   margin: auto;
   min-width: 0;
 }
 #app:has(aside:not([hidden])) {
-  width: min(100%, max(1130px, calc((100svh - 262px) * 16 / 9 + 324px)), 1720px);
+  width: min(100%, max(1130px, calc((100svh - 318px) * 16 / 9 + 324px)), 1720px);
 }
 header {
   height: 84px;
@@ -580,5 +580,79 @@ p {
   }
   .chapter {
     font-size: 11px;
+  }
+}
+.transport #lyrics {
+  padding: 0 10px;
+  width: auto;
+  height: 30px;
+  font-size: 12px;
+  border-radius: 7px;
+  color: #bfc1c0;
+  border: 1px solid #444649;
+}
+.transport #lyrics[aria-pressed='true'] {
+  color: var(--lime);
+  border-color: #4e5e36;
+  background: #20251b;
+}
+#maps {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin: 13px 0 0;
+  font-size: 12px;
+}
+#maps button {
+  color: var(--muted);
+  border-bottom: 1px solid transparent;
+  padding: 6px 0;
+}
+#maps button[aria-current='true'] {
+  color: var(--lime);
+  border-color: var(--lime);
+}
+#player:is(:fullscreen, .expanded) #maps {
+  display: none;
+}
+@media (max-width: 720px) {
+  .transport #lyrics {
+    padding: 0 6px;
+    height: 27px;
+    font-size: 11px;
+  }
+  #maps {
+    font-size: 11px;
+    gap: 12px;
+  }
+  .chapter {
+    white-space: normal;
+  }
+}
+@media (min-width: 981px) {
+  /* Fit map navigation between the track and the download without moving the film. */
+  #app {
+    position: relative;
+  }
+  #maps {
+    position: absolute;
+    left: 47%;
+    bottom: 37px;
+    margin: 0;
+    transform: translate(-50%, 50%);
+  }
+}
+@media (min-width: 721px) and (max-width: 980px) {
+  .chapter {
+    padding: 6px;
+    gap: 6px;
+  }
+  .chapter img {
+    width: 29%;
+  }
+}
+@media (max-width: 350px) {
+  .chapter img {
+    width: 23%;
   }
 }

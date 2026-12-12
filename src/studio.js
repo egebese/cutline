@@ -56,6 +56,7 @@ export function makeStudio(renderer, actors, environment, ctx, shade, noise) {
     const asset = clone(a.root.children[0])
     asset.traverse((m) => {
       if (!m.isMesh) return
+      m.layers.enable(3)
       m.material = m.material.clone()
       if (i === 2)
         m.material.onBeforeCompile = (shader) =>
@@ -70,7 +71,7 @@ export function makeStudio(renderer, actors, environment, ctx, shade, noise) {
   const fxRoot = new T.Group()
   sweep.add(fxRoot)
   const exhaust = carFX(fxRoot, noise)
-  return (i, u, mode, idle = 0) => {
+  const studio = (i, u, mode, idle = 0) => {
     const car = i === 2,
       detail = mode === 'detail'
     fxRoot.visible = car && (mode === 'detail' || mode === 'model')
@@ -98,4 +99,6 @@ export function makeStudio(renderer, actors, environment, ctx, shade, noise) {
     renderer.render(set, lens)
     ctx.drawImage(renderer.domElement, 0, 0)
   }
+  studio.view = [set, lens]
+  return studio
 }

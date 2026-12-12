@@ -1,7 +1,7 @@
 import './style.css'
 import { icon } from './icons'
 import { layout, panel } from './ui'
-import { chapters, edit, duration, shotAt, chapterAt } from './score'
+import { chapters, edit, duration, shotAt, chapterAt, models, maps, mapAt } from './score'
 import { timecode, clamp } from './story'
 import { foley } from './foley'
 const $ = (s) => document.querySelector(s)
@@ -11,7 +11,7 @@ const player = $('#player'),
   film = $('#film'),
   scrub = $('#scrub'),
   aside = $('aside')
-const music = new Audio('./music/low-beams.mp3')
+const music = new Audio('./music/lose-ourselves-tonight.m4a')
 music.preload = 'auto'
 music.volume = 0.83
 let reel,
@@ -59,7 +59,7 @@ function togglePanel(open) {
   if (open) {
     if (!reel) return
     pause()
-    if (!shotAt(time) || time > 51.04) seek(edit[0].start + 0.5)
+    if (!shotAt(time) || time > duration - 0.5) seek(edit[0].start + 0.5)
   }
   aside.hidden = !open
   $('#tune').setAttribute('aria-expanded', open)
@@ -88,6 +88,13 @@ function draw() {
   while (played < mark) bars[played++].classList.add('played')
   while (played > mark) bars[--played].classList.remove('played')
   const ch = chapterAt(time)
+  const currentMap = mapAt(time)
+  if (ch === 2)
+    document.querySelectorAll('[data-map]').forEach((b, i) => {
+      if (b.getAttribute('aria-current') !== String(i === currentMap))
+        b.setAttribute('aria-current', i === currentMap)
+    })
+  $('#maps').hidden = ch !== 2
   if (ch !== active) {
     active = ch
     document.querySelectorAll('.chapter').forEach((el, i) => el.setAttribute('aria-current', ch === i))
@@ -145,7 +152,7 @@ function jump(n) {
   else seek(chapters[clamp(n, 0, 3)][1])
 }
 function step(n) {
-  const stops = [...chapters.slice(0, 3).map((c) => c[1]), ...edit.map((c) => c.start)]
+  const stops = [...chapters.slice(0, 2).map((c) => c[1]), ...maps.slice(0, -1), ...edit.map((c) => c.start)]
   const dest = n > 0 ? stops.find((t) => t > time + 0.05) : stops.findLast((t) => t < time - 0.3)
   seek(dest === undefined ? 0 : dest)
 }
@@ -161,10 +168,11 @@ function fallback() {
   reel = null
   aside.hidden = true
   $('#tune').hidden = true
+  $('#lyrics').hidden = true
   const video = document.createElement('video')
   video.playsInline = true
   video.preload = 'auto'
-  video.src = './sunset-run.mp4'
+  video.src = './sunset-run.mp4?v=lyrics'
   video.poster = './stills/cover.webp'
   video.muted = music.muted
   screen.replaceChildren(video)
@@ -178,6 +186,7 @@ function fallback() {
 }
 async function setup() {
   $('#tune').disabled = true
+  $('#lyrics').disabled = true
   $('#play').disabled = true
   try {
     if (!document.createElement('canvas').getContext('webgl2')) return fallback()
@@ -189,13 +198,18 @@ async function setup() {
     $('#load').remove()
     $('#play').disabled = false
     $('#tune').disabled = false
+    $('#lyrics').disabled = false
     music.onended = onEnd
     music.onerror = fallback
     if (music.error) fallback()
     setInterval(() => {
-      if (!reel || document.hidden || !clock.paused || isDepth() || time > 53.5) return
+      if (!reel || document.hidden || !clock.paused || isDepth() || time > duration - 0.5) return
       const car = reel.shots[shotAt(time)?.index]?.cast[2]
-      if (time < 2.54 || (time > 10.94 && time < 13.45) || (car?.show && !car.drive && car.exhaust)) {
+      if (
+        time < 3.67 ||
+        (time > models[2] + 1.12 && time < maps[0]) ||
+        (car?.show && !car.drive && car.exhaust)
+      ) {
         reel.draw(time, false, performance.now() / 1000)
       }
     }, 83)
@@ -204,6 +218,13 @@ async function setup() {
     fallback()
   }
 }
+$('#lyrics').onclick = () => {
+  const on = $('#lyrics').getAttribute('aria-pressed') !== 'true'
+  $('#lyrics').setAttribute('aria-pressed', on)
+  reel.setLyrics(on)
+  draw()
+}
+document.querySelectorAll('[data-map]').forEach((b, i) => (b.onclick = () => seek(maps[i] + 0.03)))
 $('#scrub').oninput = () => seek(Number(scrub.value))
 $('#play').onclick = play
 $('#tune').onclick = () => togglePanel(!controls())

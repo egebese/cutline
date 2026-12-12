@@ -73,7 +73,7 @@ try {
   async function sharpness(aperture, focus = 0) {
     const base64 = await page.evaluate((extra) => window.draw(0, 1.4, extra), {
       grain: 0,
-      title: '',
+      tilt: 0, // Match the opener framing used by the four fixed pixel regions.
       aperture,
       focus,
     })

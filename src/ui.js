@@ -1,5 +1,5 @@
 import { icon } from './icons'
-import { chapters } from './score'
+import { chapters, duration } from './score'
 import { actors, places, moves, pad, climates, timecode } from './story'
 import { poses } from './poses'
 import waveform from './wave.json'
@@ -25,19 +25,21 @@ ${button('play', 'Play', 'Play')}
 ${button('prev', 'Previous section', 'SkipBack')}
 ${button('next', 'Next section', 'SkipForward')}
 <time id="now">00:00</time>
-<div class="wave"><div class="bars">${waveform.map((v) => `<i style="height:${12 + 0.88 * v}%"></i>`).join('')}</div><input aria-label="Seek" id="scrub" step=".01" type="range" min="0" max="54" value="0"></div>
-<time>00:54</time>
+<div class="wave"><div class="bars">${waveform.map((v) => `<i style="height:${12 + 0.88 * v}%"></i>`).join('')}</div><input aria-label="Seek" id="scrub" step=".01" type="range" min="0" max="${duration}" value="0"></div>
+<time>${timecode(Math.round(duration))}</time>
+<button id="lyrics" aria-pressed="true" title="Toggle lyrics">Lyrics</button>
 ${button('volume', 'Mute', 'Volume2')}
 ${button('full', 'Full screen', 'Maximize')}
 </div>
 <nav aria-label="Chapters">${chapters.map(([name, start], i) => `<button class="chapter" data-chapter="${i}"><img src="./stills/${[0, 4, 10, 14][i]}.webp" alt=""><span><small>${timecode(start)}</small>${name}</span></button>`).join('')}</nav>
+<div id="maps" hidden aria-label="Reconstructed locations">${places.map((place, i) => `<button data-map="${i}">${place}</button>`).join('')}</div>
 </section>
 <aside hidden></aside>
 </div>
 <footer>
-<div>${icon('Music2', 15)} Low Beams <span>·</span> Eleven Music</div>
+<div>${icon('Music2', 15)} Lose Ourselves Tonight</div>
 <a href="${repo}#how-it-works" target="_blank" rel="noopener">How it works ${icon('ArrowUpRight', 14)}</a>
-<a href="./sunset-run.mp4" download="Sunset-Run.mp4">${icon('Download', 14)} Download MP4</a>
+<a href="./sunset-run.mp4?v=lyrics" download="Sunset-Run.mp4">${icon('Download', 14)} Download MP4</a>
 </footer>`
 
 function select(id, label, n, list) {
