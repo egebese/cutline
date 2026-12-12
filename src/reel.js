@@ -80,7 +80,6 @@ export async function createReel(canvas, width) {
       const idx = t < 4.23 ? 5 : 2
       engine.render(base[idx], idx === 5 ? 2 + t - 3.67 : t - 4)
       photo(stage, idx === 2 ? 1.25 : 1.1)
-      if (enabled) sing(t, 'car', { zoom: 1.25 })
       return
     }
     engine.render({ ...base[0], seconds: 4, tilt: 0 }, t, false, idle)
@@ -111,30 +110,6 @@ export async function createReel(canvas, width) {
       ctx.globalCompositeOperation = 'source-over'
     }
     wash(0, 0, 704, 0, '#08090efa', '#08090e00')
-    if (enabled) {
-      // No depth exists for the flat reference. Keep the lyric in its negative space.
-      if (mode === 'source') {
-        ctx.save()
-        ctx.scale(0.48, 0.48)
-        ctx.translate(34, 170)
-        sing(t, 'studio', { source: true })
-        ctx.restore()
-      } else
-        sing(
-          t,
-          'studio',
-          i === 2
-            ? { y: 330, x: 578 }
-            : i === 1 && t < 10.8
-              ? { y: 297, x: 387, max: 701 }
-              : {
-                  y: 306,
-                  x: mode === 'detail' ? 381 : 478,
-                  max: mode === 'detail' ? 677 : 867,
-                  scale: mode === 'detail' ? 0.82 : 1,
-                },
-        )
-    }
     rect(68, 97, 51, 5, lime)
     type('ASSET   /   0' + (i + 1), 68, 138, 19, lime, true)
     type(actors[i], 61, 494, 105)

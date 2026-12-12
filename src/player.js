@@ -172,7 +172,7 @@ function fallback() {
   const video = document.createElement('video')
   video.playsInline = true
   video.preload = 'auto'
-  video.src = './sunset-run.mp4?v=lyrics'
+  video.src = './sunset-run.mp4?v=clean-assets'
   video.poster = './stills/cover.webp'
   video.muted = music.muted
   screen.replaceChildren(video)

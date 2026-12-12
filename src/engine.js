@@ -332,23 +332,22 @@ export async function createEngine(canvas) {
       if (m.isMesh) m.layers.enable(3)
     })
   const matte = new T.MeshBasicMaterial({ color: 0xffffff, side: T.DoubleSide })
-  function erase(c, zoom = 1, studioView = false) {
-    const [world, lens] = studioView ? studio.view : [scene, camera]
-    const bg = world.background,
-      old = world.overrideMaterial,
-      layers = lens.layers.mask
-    world.background = null
-    world.overrideMaterial = matte
-    lens.layers.set(3)
+  function erase(c, zoom = 1) {
+    const bg = scene.background,
+      old = scene.overrideMaterial,
+      layers = camera.layers.mask
+    scene.background = null
+    scene.overrideMaterial = matte
+    camera.layers.set(3)
     renderer.setRenderTarget(null)
-    renderer.render(world, lens)
+    renderer.render(scene, camera)
     c.save()
     c.globalCompositeOperation = 'destination-out'
     c.drawImage(renderer.domElement, 640 * (1 - zoom), 360 * (1 - zoom), 1280 * zoom, 720 * zoom)
     c.restore()
-    world.background = bg
-    world.overrideMaterial = old
-    lens.layers.mask = layers
+    scene.background = bg
+    scene.overrideMaterial = old
+    camera.layers.mask = layers
   }
   const updateFX = carFX(actors[2].root, fx.turbulence.value)
   const spray = tyreSpray()

@@ -44,12 +44,15 @@ try {
       el.dispatchEvent(new Event('input'))
     }, t)
   const pixels = () => page.evaluate(() => document.querySelector('#film').toDataURL('image/jpeg', 0.9))
-  await seek(6.51)
-  const firstLine = await pixels()
-  await page.click('#lyrics')
-  assert.equal(await page.getAttribute('#lyrics', 'aria-pressed'), 'false')
-  assert.notEqual(firstLine === (await pixels()), true, 'Studio lyric toggle must change pixels')
-  await page.click('#lyrics')
+  for (const t of [6.51, 10, 14.55, 20.38]) {
+    await seek(t)
+    const withLyrics = await pixels()
+    await page.click('#lyrics')
+    assert.equal(await page.getAttribute('#lyrics', 'aria-pressed'), 'false')
+    const same = withLyrics === (await pixels())
+    assert.equal(same, t < 18.25, 'Unexpected lyric visibility at ' + t)
+    await page.click('#lyrics')
+  }
   await page.click('[data-chapter="2"]')
   await page.waitForSelector('#maps:visible')
   for (const [i, t] of [18.25, 29.46, 38.43].entries()) {

@@ -19,7 +19,7 @@ A two-minute street film scored to *Lose Ourselves Tonight* you can pause and re
 
 Select **Reconstruction** to bring up a shortcut for each location. Every breakdown steps through the original plate, depth, normals, material IDs, background, midground, foreground, baked indirect light, projected mesh and live composite.
 
-Use **Lyrics** to toggle the words in the live player. The [caption file](public/music/lose-ourselves-tonight.srt) also works in external players. The MP4 contains the animated text.
+Use **Lyrics** to toggle the words in the live player. Animated lyrics start during Reconstruction at 00:19.24, leaving the model turntables clear. The [caption file](public/music/lose-ourselves-tonight.srt) also works in external players. The MP4 contains the animated text.
 
 Select **Scene controls** to pause a shot. From the breakdown this takes you to the first live shot. Change the shot in the menu, then try these combinations.
 

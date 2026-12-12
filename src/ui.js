@@ -39,7 +39,7 @@ ${button('full', 'Full screen', 'Maximize')}
 <footer>
 <div>${icon('Music2', 15)} Lose Ourselves Tonight</div>
 <a href="${repo}#how-it-works" target="_blank" rel="noopener">How it works ${icon('ArrowUpRight', 14)}</a>
-<a href="./sunset-run.mp4?v=lyrics" download="Sunset-Run.mp4">${icon('Download', 14)} Download MP4</a>
+<a href="./sunset-run.mp4?v=clean-assets" download="Sunset-Run.mp4">${icon('Download', 14)} Download MP4</a>
 </footer>`
 
 function select(id, label, n, list) {

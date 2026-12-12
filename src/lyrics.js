@@ -37,8 +37,7 @@ export function lettering(target, width, engine) {
     const age = t - (punch[pos - 1] ?? start)
     const enter = ease(age / 0.16),
       life = (t - start) / (end - start)
-    const studio = kind === 'studio',
-      flat = kind === 'map',
+    const flat = kind === 'map',
       car = kind === 'car'
     const color = tone === 'fire' ? '#ff835d' : tone === 'sun' ? '#ffdb84' : lime
     const pulse = Math.exp((-6 * ((t - 29.46 + beat * 100) % beat)) / beat)
@@ -58,14 +57,13 @@ export function lettering(target, width, engine) {
       }
     }
     const long = title.length > 13
-    const max = options.max ?? (studio ? 1090 : flat ? 1050 : 1125)
+    const max = flat ? 1050 : 1125
     const size =
-      (options.scale ?? 1) *
-      (car ? 271 : studio ? 209 : flat ? 158 : 228) *
+      (car ? 271 : flat ? 158 : 228) *
       (long ? 0.71 : 1) *
       (1 + 0.026 * pulse + 0.045 * (1 - enter))
-    const y = options.y ?? (car ? 444 : studio ? 307 : flat ? 245 : 296)
-    const x = (options.x ?? (studio ? 578 : 640)) + slide + 14 * (life - 0.5)
+    const y = options.y ?? (car ? 444 : flat ? 245 : 296)
+    const x = 640 + slide + 14 * (life - 0.5)
     const top = y - size * 0.69
     c.clearRect(0, 0, 1280, 720)
     c.save()
@@ -78,7 +76,7 @@ export function lettering(target, width, engine) {
     c.fillStyle = shade
     c.fillRect(0, 0, 1280, 720)
     c.translate(x, y)
-    c.rotate(studio ? -0.034 : car ? -0.048 : -0.023)
+    c.rotate(car ? -0.048 : -0.023)
     if (minor) label(minor, 0, -size * 0.724 - 9, 24, 850, ivory, false, true)
     if (repeat || style === 'vocal') {
       c.save()
@@ -88,7 +86,7 @@ export function lettering(target, width, engine) {
     }
     label(title, 0, 0, size, max, (pos > 0 && repeat) || minor ? color : ivory)
     c.restore()
-    if (kind !== 'map' && !options.source) engine.erase(c, options.zoom || 1, studio)
+    if (!flat) engine.erase(c, options.zoom || 1)
     if (options.mask) {
       c.save()
       c.globalCompositeOperation = 'destination-out'
